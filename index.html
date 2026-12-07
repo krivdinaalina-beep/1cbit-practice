@@ -544,6 +544,7 @@
             <p class="section-subtitle">Поделись впечатлениями о практике, наставнике и работе платформы — это поможет сделать стажировку ещё лучше.</p>
             
             <form class="feedback-form" id="feedback-form">
+                <input type="hidden" name="access_key" value="899f7ea9-5b4f-4d19-a6c2-ce0c2dcfcd8a">
                 <div class="form-group">
                     <label>Твоё имя и вуз</label>
                     <input type="text" name="Студент и вуз" required placeholder="Например: Анна, НГТУ им. Р.Е. Алексеева">
@@ -687,7 +688,7 @@
             const formData = new FormData(this);
 
             // ЗАМЕНИ email ниже на свой!
-            fetch('https://formsubmit.co/ajax/krivdinaalina39@gmail.com', {
+           fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
                 body: formData
             })
