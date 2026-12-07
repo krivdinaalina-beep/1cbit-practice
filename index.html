@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Первый Бит | Портал практиканта</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bit-pink: #F00082;
+            --bit-pink-hover: #d10071;
+            --bit-pink-light: #FDF2F8;
+            --bit-pink-soft: #F999CD;
+            --bit-purple: #2E248C;
+            --bit-yellow: #FFEB00;
+            --text-dark: #3B3B40;
+            --text-muted: #6B7280;
+            --bg-gray: #F8FAFC;
+            --white: #FFFFFF;
+            --border: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-gray);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Шапка сайта */
+        .top-bar {
+            background-color: var(--bit-purple);
+            color: var(--white);
+            padding: 8px 5%;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header {
+            background-color: var(--white);
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .logo span.dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--bit-pink);
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .logo span.badge {
+            background-color: var(--bit-pink-light);
+            color: var(--bit-pink);
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--bit-pink);
+        }
+
+        /* Главный экран (Hero) */
+        .hero {
+            background: linear-gradient(135deg, var(--bit-purple) 0%, #431B7A 60%, var(--bit-pink) 100%);
+            color: var(--white);
+            padding: 70px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .btn-pink {
+            background-color: var(--bit-pink);
+            color: var(--white);
+        }
+
+        .btn-pink:hover {
+            background-color: var(--bit-pink-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-yellow {
+            background-color: var(--bit-yellow);
+            color: var(--text-dark);
+        }
+
+        .btn-yellow:hover {
+            filter: brightness(0.95);
+            transform: translateY(-2px);
+        }
+
+        /* Контейнер и секции */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--bit-purple);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        /* Сетки карточек */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card-accent {
+            border-top: 4px solid var(--bit-pink);
+        }
+
+        .stat-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--bit-pink);
+            margin-bottom: 6px;
+        }
+
+        /* Фильтр направлений и задачи */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--bit-pink);
+            color: var(--white);
+            border-color: var(--bit-pink);
+        }
+
+        .track-box {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .track-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .track-list li {
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .track-list li::before {
+            content: "✓";
+            color: var(--bit-pink);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: var(--bit-pink-light);
+            color: var(--bit-pink);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Дашборд прогресса */
+        .progress-wrapper {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 14px;
+            background: #E2E8F0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--bit-purple), var(--bit-pink));
+            transition: width 0.4s ease;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checklist-item:hover {
+            background: var(--bit-pink-light);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--bit-pink);
+            cursor: pointer;
+        }
+
+        .checklist-item.done span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Обратная связь */
+        .feedback-form {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            max-width: 700px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--bit-pink);
+        }
+
+        .alert-success {
+            display: none;
+            background: #DCFCE7;
+            color: #166534;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        footer {
+            background: var(--bit-purple);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 5%;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>«Первый Бит» • Дистанционный формат прохождения практики</span>
+        <span>Единая платформа для стажёров и практикантов</span>
+    </div>
+
+    <header>
+        <a href="#" class="logo">
+            первый<span class="dot"></span>Бит <span class="badge">Старт в IT</span>
+        </a>
+        <nav>
+            <a href="#about">О компании</a>
+            <a href="#tracks">Задачи и навыки</a>
+            <a href="#info">Инфоцентр</a>
+            <a href="#progress">Мой прогресс</a>
+            <a href="#feedback">Обратная связь</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Твой путеводитель по практике в «Первом Бите»</h1>
+        <p>Всё в одном месте: от знакомства с командой и рабочих задач до трекера прогресса и защиты отчёта.</p>
+        <div class="hero-btns">
+            <a href="#progress" class="btn btn-pink">Перейти к моему прогрессу</a>
+            <a href="#tracks" class="btn btn-yellow">Выбрать направление</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Раздел 1: О компании -->
+        <section id="about">
+            <h2 class="section-title">О компании и подразделениях</h2>
+            <p class="section-subtitle">«Первый Бит» — международный IT-интегратор, помогающий бизнесу автоматизировать процессы и расти.</p>
+            <div class="grid-3">
+                <div class="card card-accent">
+                    <div class="stat-num">25+ лет</div>
+                    <h3>Лидер рынка автоматизации</h3>
+                    <p>Более 100 офисов в 9 странах мира и тысячи реализованных проектов для бизнеса любого масштаба.</p>
+                </div>
+                <div class="card card-accent">
+                    <div class="stat-num">5 отделов</div>
+                    <h3>Выбор траектории</h3>
+                    <p>Разработка 1С, внедрение CRM (Битрикс24), веб-разработка, системное администрирование и IT-консалтинг.</p>
+                </div>
+                <div class="card card-accent">
+                    <div class="stat-num">1 на 1</div>
+                    <h3>Личный наставник</h3>
+                    <p>За каждым студентом закрепляется опытный специалист, который помогает с задачами и даёт ревью кода.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 2: Задачи и навыки -->
+        <section id="tracks">
+            <h2 class="section-title">Задачи и навыки на практике</h2>
+            <p class="section-subtitle">Выбери направление, чтобы узнать, чем предстоит заниматься и какой стек ты освоишь.</p>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="selectTrack('1c', this)">Разработка и внедрение 1С</button>
+                <button class="tab-btn" onclick="selectTrack('crm', this)">Битрикс24 и аналитика</button>
+                <button class="tab-btn" onclick="selectTrack('web', this)">Веб-разработка и интеграции</button>
+            </div>
+
+            <div class="track-box" id="track-content">
+                <!-- Контент подставляется через JS -->
+            </div>
+        </section>
+
+        <!-- Раздел 3: Инфоцентр -->
+        <section id="info" style="margin-top: 50px;">
+            <h2 class="section-title">Инфоцентр практиканта</h2>
+            <p class="section-subtitle">График работы для согласования и подписания документов, а также контакты компании.</p>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h3>📅 График работы и документы</h3>
+                    <p style="margin-top: 10px;"><strong>Время работы:</strong> Пн–Пт, с 09:00 до 18:00.</p>
+                    <p style="margin-top: 8px;"><strong>Подписание документов:</strong> в рабочие часы (Пн–Пт, 09:00–18:00) по предварительному согласованию — удобно, чтобы закрыть вопросы по оформлению и подписанию бумаг без лишней беготни.</p>
+                </div>
+
+                <div class="card">
+                    <h3>📞 Контакты компании</h3>
+                    <p style="margin-top: 10px;"><strong>Телефон:</strong><br>+7 (831) 435-88-88</p>
+                    <p style="margin-top: 8px;"><strong>Электронная почта:</strong><br>nn@1cbit.ru</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 4: Прогресс и результаты -->
+        <section id="progress" style="margin-top: 50px;">
+            <h2 class="section-title">Мой прогресс и результаты</h2>
+            <p class="section-subtitle">Отмечай выполненные этапы — твой прогресс сохраняется автоматически в браузере.</p>
+            
+            <div class="progress-wrapper">
+                <div class="progress-header">
+                    <strong>Общий прогресс прохождения практики</strong>
+                    <span id="progress-percent" style="color: var(--bit-pink); font-weight: 800; font-size: 18px;">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+
+                <div id="checklist">
+                    <label class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span><strong>До практики:</strong> Оформлены документы от вуза и согласовано направление</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span><strong>День 1:</strong> Пройден вводный инструктаж, получены доступы и знакомство с наставником</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span><strong>Неделя 1:</strong> Изучена база знаний и выполнена первая тестовая задача</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span><strong>Неделя 2:</strong> Участие в реальном проекте отдела и ревью от наставника</span>
+                    </label>
+                    <label class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span><strong>Финал:</strong> Заполнен дневник практики, подписана характеристика и защищён отчёт</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 5: Обратная связь -->
+        <section id="feedback" style="margin-top: 50px;">
+            <h2 class="section-title">Обратная связь</h2>
+            <p class="section-subtitle">Поделись впечатлениями о практике, наставнике и работе платформы — это поможет сделать стажировку ещё лучше.</p>
+            
+            <form class="feedback-form" id="feedback-form">
+                <div class="form-group">
+                    <label>Твоё имя и вуз</label>
+                    <input type="text" name="Студент и вуз" required placeholder="Например: Анна, НГТУ им. Р.Е. Алексеева">
+                </div>
+                <div class="form-group">
+                    <label>Как оцениваешь организацию практики?</label>
+                    <select name="Оценка" required>
+                        <option value="5 — Отлично">5 — Отлично, всё понятно и комфортно</option>
+                        <option value="4 — Хорошо">4 — Хорошо, но есть небольшие пожелания</option>
+                        <option value="3 — Нормально">3 — Нормально, хотелось бы больше практики</option>
+                        <option value="2 — Неудовлетворительно">2 — Неудовлетворительно, много организационных проблем</option>
+                        <option value="1 — Совсем плохо">1 — Совсем плохо, практика не задалась</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Впечатления и предложения</label>
+                    <textarea name="Комментарий" rows="4" required placeholder="Расскажи, что понравилось больше всего или что можно улучшить..."></textarea>
+                </div>
+                <!-- Скрытые настройки письма -->
+                <input type="hidden" name="_subject" value="Новый отзыв с портала практики Первый Бит!">
+                <input type="hidden" name="_captcha" value="false">
+
+                <button type="submit" class="btn btn-pink" id="submit-btn">Отправить отзыв</button>
+                <div class="alert-success" id="feedback-alert">
+                    Спасибо! Твой отзыв успешно отправлен на почту.
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 «Первый Бит» — Платформа адаптации и сопровождения практикантов. Разработано в рамках производственной практики.</p>
+    </footer>
+
+    <script>
+        // Данные по направлениям
+        const tracksData = {
+            '1c': {
+                title: 'Разработка и внедрение 1С',
+                tasks: [
+                    'Доработка конфигураций 1С:Управление торговлей, 1С:Бухгалтерия и 1С:ERP',
+                    'Создание новых отчётов с помощью СКД (Системы компоновки данных)',
+                    'Настройка обменов данными между базами и внешними сервисами',
+                    'Тестирование обновлений и консультация пользователей'
+                ],
+                skills: ['Язык запросов 1С', 'СКД', 'Управляемые формы', 'Интеграция по REST API', 'Работа в команде по Agile']
+            },
+            'crm': {
+                title: 'Битрикс24 и бизнес-аналитика',
+                tasks: [
+                    'Настройка воронок продаж, роботов и триггеров в Битрикс24',
+                    'Сбор и формализация бизнес-требований заказчика',
+                    'Построение дашбордов и аналитических отчётов для руководителей',
+                    'Проведение демонстраций и обучение сотрудников клиента'
+                ],
+                skills: ['Бизнес-процессы Битрикс24', 'BPM-моделирование', 'Системный анализ', 'Деловая коммуникация', 'Техническая документация']
+            },
+            'web': {
+                title: 'Веб-разработка и интеграции',
+                tasks: [
+                    'Верстка и разработка клиентских порталов и внутренних веб-сервисов',
+                    'Интеграция сайтов с CRM-системами и учётными базами',
+                    'Оптимизация скорости загрузки и адаптивности интерфейсов',
+                    'Работа с Git, участие в командном код-ревью'
+                ],
+                skills: ['HTML5 / CSS3 / JS', 'REST API / JSON', 'Git & GitHub', 'SQL / Базы данных', 'UX/UI проектирование']
+            }
+        };
+
+        function selectTrack(key, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const data = tracksData[key];
+            const container = document.getElementById('track-content');
+            container.innerHTML = `
+                <div>
+                    <h3 style="color: var(--bit-purple); margin-bottom: 10px;">Какие задачи будут поручены:</h3>
+                    <ul class="track-list">
+                        ${data.tasks.map(t => `<li>${t}</li>`).join('')}
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: var(--bit-purple); margin-bottom: 10px;">Какие навыки ты разовьёшь:</h3>
+                    <p style="font-size: 14px; color: var(--text-muted);">По итогам практики в твоём портфолио и характеристике появятся:</p>
+                    <div class="tags">
+                        ${data.skills.map(s => `<span class="tag">${s}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Инициализация первого направления
+        selectTrack('1c', document.querySelector('.tab-btn'));
+
+        // Логика прогресс-бара с сохранением в localStorage
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+            let checkedCount = 0;
+            const states = [];
+
+            checkboxes.forEach((cb) => {
+                const parent = cb.closest('.checklist-item');
+                if (cb.checked) {
+                    checkedCount++;
+                    parent.classList.add('done');
+                    states.push(true);
+                } else {
+                    parent.classList.remove('done');
+                    states.push(false);
+                }
+            });
+
+            const percent = Math.round((checkedCount / checkboxes.length) * 100);
+            document.getElementById('progress-percent').innerText = percent + '%';
+            document.getElementById('progress-fill').style.width = percent + '%';
+            localStorage.setItem('bit_practice_progress', JSON.stringify(states));
+        }
+
+        // Загрузка сохранённого прогресса при открытии
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = JSON.parse(localStorage.getItem('bit_practice_progress'));
+            if (saved) {
+                const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+                checkboxes.forEach((cb, index) => {
+                    if (saved[index]) cb.checked = true;
+                });
+            }
+            updateProgress();
+        });
+
+     // Реальная отправка формы обратной связи через FormSubmit
+        document.getElementById('feedback-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const alertBox = document.getElementById('feedback-alert');
+            
+            btn.disabled = true;
+            btn.innerText = 'Отправка...';
+
+            const formData = new FormData(this);
+
+            // ЗАМЕНИ email ниже на свой!
+            fetch('https://formsubmit.co/ajax/krivdinaalina39@gmail.com', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                alertBox.style.display = 'block';
+                this.reset();
+                btn.disabled = false;
+                btn.innerText = 'Отправить отзыв';
+            })
+            .catch(error => {
+                alert('Ошибка отправки. Проверь подключение к интернету.');
+                btn.disabled = false;
+                btn.innerText = 'Отправить отзыв';
+            });
+        });
+    </script>
+</body>
+</html>
