@@ -580,104 +580,50 @@
         <p>© 2026 «Первый Бит» — Платформа адаптации и сопровождения практикантов. Разработано в рамках производственной практики.</p>
     </footer>
 
-    <script>
-        // Данные по направлениям
-        const tracksData = {
-            '1c': {
-                title: 'Разработка и внедрение 1С',
-                tasks: [
-                    'Доработка конфигураций 1С:Управление торговлей, 1С:Бухгалтерия и 1С:ERP',
-                    'Создание новых отчётов с помощью СКД (Системы компоновки данных)',
-                    'Настройка обменов данными между базами и внешними сервисами',
-                    'Тестирование обновлений и консультация пользователей'
-                ],
-                skills: ['Язык запросов 1С', 'СКД', 'Управляемые формы', 'Интеграция по REST API', 'Работа в команде по Agile']
-            },
-            'crm': {
-                title: 'Битрикс24 и бизнес-аналитика',
-                tasks: [
-                    'Настройка воронок продаж, роботов и триггеров в Битрикс24',
-                    'Сбор и формализация бизнес-требований заказчика',
-                    'Построение дашбордов и аналитических отчётов для руководителей',
-                    'Проведение демонстраций и обучение сотрудников клиента'
-                ],
-                skills: ['Бизнес-процессы Битрикс24', 'BPM-моделирование', 'Системный анализ', 'Деловая коммуникация', 'Техническая документация']
-            },
-            'web': {
-                title: 'Веб-разработка и интеграции',
-                tasks: [
-                    'Верстка и разработка клиентских порталов и внутренних веб-сервисов',
-                    'Интеграция сайтов с CRM-системами и учётными базами',
-                    'Оптимизация скорости загрузки и адаптивности интерфейсов',
-                    'Работа с Git, участие в командном код-ревью'
-                ],
-                skills: ['HTML5 / CSS3 / JS', 'REST API / JSON', 'Git & GitHub', 'SQL / Базы данных', 'UX/UI проектирование']
+   <script>
+        // Переключение вкладок
+        function openTab(evt, tabName) {
+            const contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
             }
-        };
-
-        function selectTrack(key, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const data = tracksData[key];
-            const container = document.getElementById('track-content');
-            container.innerHTML = `
-                <div>
-                    <h3 style="color: var(--bit-purple); margin-bottom: 10px;">Какие задачи будут поручены:</h3>
-                    <ul class="track-list">
-                        ${data.tasks.map(t => `<li>${t}</li>`).join('')}
-                    </ul>
-                </div>
-                <div>
-                    <h3 style="color: var(--bit-purple); margin-bottom: 10px;">Какие навыки ты разовьёшь:</h3>
-                    <p style="font-size: 14px; color: var(--text-muted);">По итогам практики в твоём портфолио и характеристике появятся:</p>
-                    <div class="tags">
-                        ${data.skills.map(s => `<span class="tag">${s}</span>`).join('')}
-                    </div>
-                </div>
-            `;
+            const btns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
         }
 
-        // Инициализация первого направления
-        selectTrack('1c', document.querySelector('.tab-btn'));
+        // Трекер прогресса с сохранением в localStorage
+        const checkboxes = document.querySelectorAll('.task-cb');
+        const progressFill = document.getElementById('progress-fill');
+        const progressPercent = document.getElementById('progress-percent');
 
-        // Логика прогресс-бара с сохранением в localStorage
         function updateProgress() {
-            const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
             let checkedCount = 0;
-            const states = [];
-
-            checkboxes.forEach((cb) => {
-                const parent = cb.closest('.checklist-item');
+            checkboxes.forEach((cb, index) => {
                 if (cb.checked) {
                     checkedCount++;
-                    parent.classList.add('done');
-                    states.push(true);
+                    localStorage.setItem('1cbit_task_' + index, 'true');
                 } else {
-                    parent.classList.remove('done');
-                    states.push(false);
+                    localStorage.removeItem('1cbit_task_' + index);
                 }
             });
-
-            const percent = Math.round((checkedCount / checkboxes.length) * 100);
-            document.getElementById('progress-percent').innerText = percent + '%';
-            document.getElementById('progress-fill').style.width = percent + '%';
-            localStorage.setItem('bit_practice_progress', JSON.stringify(states));
+            const percent = checkboxes.length ? Math.round((checkedCount / checkboxes.length) * 100) : 0;
+            if (progressFill) progressFill.style.width = percent + '%';
+            if (progressPercent) progressPercent.innerText = percent + '%';
         }
 
-        // Загрузка сохранённого прогресса при открытии
-        window.addEventListener('DOMContentLoaded', () => {
-            const saved = JSON.parse(localStorage.getItem('bit_practice_progress'));
-            if (saved) {
-                const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
-                checkboxes.forEach((cb, index) => {
-                    if (saved[index]) cb.checked = true;
-                });
+        checkboxes.forEach((cb, index) => {
+            if (localStorage.getItem('1cbit_task_' + index) === 'true') {
+                cb.checked = true;
             }
-            updateProgress();
+            cb.addEventListener('change', updateProgress);
         });
+        updateProgress();
 
-     // Реальная отправка формы обратной связи через FormSubmit
+        // Отправка формы обратной связи в Google Apps Script
         document.getElementById('feedback-form').addEventListener('submit', function(e) {
             e.preventDefault();
             const btn = document.getElementById('submit-btn');
@@ -688,11 +634,24 @@
 
             const formData = new FormData(this);
 
-         fetch('https://script.google.com/macros/s/AKfycbyio2O_BlkE0HquGY7WEt4k9NiV4sL3z2jOYCHrvXsaN2SdDLgztImDfJhqgfHvsulQ6w/exec', {
-    method: 'POST',
-    mode: 'no-cors',
-    body: formData
-})
+            fetch('https://script.google.com/macros/s/AKfycbyio20_BlkE0HquGY7WEt4k9NiV4sL3z2jOYCHrvXsaN2SdDLgztImDfJhqgfHvsulQ6w/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                body: formData
+            })
+            .then(() => {
+                alertBox.innerText = 'Спасибо! Твой отзыв успешно отправлен.';
+                alertBox.style.display = 'block';
+                this.reset();
+                btn.disabled = false;
+                btn.innerText = 'Отправить отзыв';
+            })
+            .catch(() => {
+                alert('Ошибка отправки. Проверь подключение к интернету.');
+                btn.disabled = false;
+                btn.innerText = 'Отправить отзыв';
+            });
+        });
     </script>
 </body>
 </html>
