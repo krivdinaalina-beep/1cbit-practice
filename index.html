@@ -470,9 +470,9 @@
             <p class="section-subtitle">Выбери направление, чтобы узнать, чем предстоит заниматься и какой стек ты освоишь.</p>
             
             <div class="tabs">
-                <button class="tab-btn active" onclick="selectTrack('1c', this)">Разработка и внедрение 1С</button>
-                <button class="tab-btn" onclick="selectTrack('crm', this)">Битрикс24 и аналитика</button>
-                <button class="tab-btn" onclick="selectTrack('web', this)">Веб-разработка и интеграции</button>
+                <button type="button" class="tab-btn active" onclick="selectTrack('1c', this)">Разработка и внедрение 1С</button>
+                <button type="button" class="tab-btn" onclick="selectTrack('crm', this)">Битрикс24 и аналитика</button>
+                <button type="button" class="tab-btn" onclick="selectTrack('web', this)">Веб-разработка и интеграции</button>
             </div>
 
             <div class="track-box" id="track-content">
@@ -516,23 +516,23 @@
 
                 <div id="checklist">
                     <label class="checklist-item">
-                        <input type="checkbox" onchange="updateProgress()">
+                        <input type="checkbox" class="task-cb">
                         <span><strong>До практики:</strong> Оформлены документы от вуза и согласовано направление</span>
                     </label>
                     <label class="checklist-item">
-                        <input type="checkbox" onchange="updateProgress()">
+                        <input type="checkbox" class="task-cb">
                         <span><strong>День 1:</strong> Пройден вводный инструктаж, получены доступы и знакомство с наставником</span>
                     </label>
                     <label class="checklist-item">
-                        <input type="checkbox" onchange="updateProgress()">
+                        <input type="checkbox" class="task-cb">
                         <span><strong>Неделя 1:</strong> Изучена база знаний и выполнена первая тестовая задача</span>
                     </label>
                     <label class="checklist-item">
-                        <input type="checkbox" onchange="updateProgress()">
+                        <input type="checkbox" class="task-cb">
                         <span><strong>Неделя 2:</strong> Участие в реальном проекте отдела и ревью от наставника</span>
                     </label>
                     <label class="checklist-item">
-                        <input type="checkbox" onchange="updateProgress()">
+                        <input type="checkbox" class="task-cb">
                         <span><strong>Финал:</strong> Заполнен дневник практики, подписана характеристика и защищён отчёт</span>
                     </label>
                 </div>
@@ -550,8 +550,8 @@
                 <input type="hidden" name="from_name" value="Портал практики Первый Бит">
 
                 <div class="form-group">
-                    <label>Твоё имя и вуз</label>
-                    <input type="text" name="Student_and_University" required placeholder="Например: Анна, НГТУ им. Р.Е. Алексеева">
+                    <label>Твоё имя и вуз <span style="color: var(--bit-pink);">*</span></label>
+                    <input type="text" name="Student_and_University" required pattern=".*\S+.*" title="Пожалуйста, укажи своё имя и учебное заведение" placeholder="Например: Анна, НГТУ им. Р.Е. Алексеева">
                 </div>
                 <div class="form-group">
                     <label>Как оцениваешь организацию практики?</label>
@@ -580,36 +580,87 @@
         <p>© 2026 «Первый Бит» — Платформа адаптации и сопровождения практикантов. Разработано в рамках производственной практики.</p>
     </footer>
 
-   <script>
-        // Переключение вкладок
-        function openTab(evt, tabName) {
-            const contents = document.getElementsByClassName("tab-content");
-            for (let i = 0; i < contents.length; i++) {
-                contents[i].classList.remove("active");
+    <script>
+        // Направления практики
+        const tracksData = {
+            '1c': {
+                title: 'Разработка и внедрение 1С',
+                tasks: [
+                    'Знакомство с платформой 1С:Предприятие и типовыми конфигурациями',
+                    'Работа с формами, отчётами, обработками и запросами',
+                    'Участие в доработке бизнес-логики под задачи отдела'
+                ],
+                tags: ['1С:Предприятие 8', 'Запросы 1С', 'СКД', 'Автоматизация учёта']
+            },
+            'crm': {
+                title: 'Битрикс24 и аналитика',
+                tasks: [
+                    'Настройка воронок продаж, роботов и бизнес-процессов',
+                    'Работа с карточками клиентов, задачами и отчётностью',
+                    'Анализ процессов взаимодействия с клиентами'
+                ],
+                tags: ['Битрикс24', 'Бизнес-процессы', 'CRM', 'Аналитика']
+            },
+            'web': {
+                title: 'Веб-разработка и интеграции',
+                tasks: [
+                    'Вёрстка и развитие клиентской части веб-решений',
+                    'Обмен данными между веб-сервисами и учётными системами',
+                    'Тестирование и багфиксинг под контролем наставника'
+                ],
+                tags: ['HTML / CSS', 'JavaScript', 'API / Интеграции', 'Git']
             }
-            const btns = document.getElementsByClassName("tab-btn");
-            for (let i = 0; i < btns.length; i++) {
-                btns[i].classList.remove("active");
+        };
+
+        function selectTrack(trackKey, btnElement) {
+            const track = tracksData[trackKey];
+            const box = document.getElementById('track-content');
+            if (!track || !box) return;
+
+            document.querySelectorAll('.tabs .tab-btn').forEach((btn) => {
+                btn.classList.remove('active');
+            });
+            if (btnElement) {
+                btnElement.classList.add('active');
             }
-            document.getElementById(tabName).classList.add("active");
-            evt.currentTarget.classList.add("active");
+
+            const itemsHtml = track.tasks.map((task) => `<li>${task}</li>`).join('');
+            const tagsHtml = track.tags.map((tag) => `<span class="tag">${tag}</span>`).join('');
+
+            box.innerHTML = `
+                <div>
+                    <h3>${track.title}</h3>
+                    <ul class="track-list">${itemsHtml}</ul>
+                </div>
+                <div>
+                    <h3>Ключевые технологии и навыки</h3>
+                    <div class="tags">${tagsHtml}</div>
+                </div>
+            `;
         }
 
+        selectTrack('1c', document.querySelector('.tabs .tab-btn'));
+
         // Трекер прогресса с сохранением в localStorage
-        const checkboxes = document.querySelectorAll('.task-cb');
+        const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
         const progressFill = document.getElementById('progress-fill');
         const progressPercent = document.getElementById('progress-percent');
 
         function updateProgress() {
             let checkedCount = 0;
+
             checkboxes.forEach((cb, index) => {
+                const item = cb.closest('.checklist-item');
                 if (cb.checked) {
                     checkedCount++;
                     localStorage.setItem('1cbit_task_' + index, 'true');
+                    if (item) item.classList.add('done');
                 } else {
                     localStorage.removeItem('1cbit_task_' + index);
+                    if (item) item.classList.remove('done');
                 }
             });
+
             const percent = checkboxes.length ? Math.round((checkedCount / checkboxes.length) * 100) : 0;
             if (progressFill) progressFill.style.width = percent + '%';
             if (progressPercent) progressPercent.innerText = percent + '%';
@@ -624,11 +675,11 @@
         updateProgress();
 
         // Отправка формы обратной связи в Google Apps Script
-        document.getElementById('feedback-form').addEventListener('submit', function(e) {
+        document.getElementById('feedback-form').addEventListener('submit', function (e) {
             e.preventDefault();
             const btn = document.getElementById('submit-btn');
             const alertBox = document.getElementById('feedback-alert');
-            
+
             btn.disabled = true;
             btn.innerText = 'Отправка...';
 
