@@ -545,7 +545,6 @@
             <p class="section-subtitle">Поделись впечатлениями о практике, наставнике и работе платформы — это поможет сделать стажировку ещё лучше.</p>
             
             <form class="feedback-form" id="feedback-form">
-                <input type="hidden" name="access_key" value="899f7ea9-5b4f-4d19-a6c2-ce0c2dcfcd8a">
                 <!-- Настраиваем красивую тему и имя отправителя письма -->
                 <input type="hidden" name="subject" value="Новый отзыв с портала практики Первый Бит">
                 <input type="hidden" name="from_name" value="Портал практики Первый Бит">
@@ -689,24 +688,11 @@
 
             const formData = new FormData(this);
 
-            // ЗАМЕНИ email ниже на свой!
-           fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                alertBox.style.display = 'block';
-                this.reset();
-                btn.disabled = false;
-                btn.innerText = 'Отправить отзыв';
-            })
-            .catch(error => {
-                alert('Ошибка отправки. Проверь подключение к интернету.');
-                btn.disabled = false;
-                btn.innerText = 'Отправить отзыв';
-            });
-        });
+         fetch('https://script.google.com/macros/s/AKfycbyio2O_BlkE0HquGY7WEt4k9NiV4sL3z2jOYCHrvXsaN2SdDLgztImDfJhqgfHvsulQ6w/exec', {
+    method: 'POST',
+    mode: 'no-cors',
+    body: formData
+})
     </script>
 </body>
 </html>
